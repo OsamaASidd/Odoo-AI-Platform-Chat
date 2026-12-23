@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Tests, linters, type checks
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+node_modules/
+*.swp
+tags
+
+# Secrets, site settings, backups and packages: never in this repository
+.env
+.env.*
+*.local.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+*.sql
+*.sql.gz
+*.tar.gz
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

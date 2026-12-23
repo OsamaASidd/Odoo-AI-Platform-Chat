@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ai_platform_chat_settings_form" model="ir.ui.view">
+        <field name="name">ai_platform_chat.settings.form</field>
+        <field name="model">ai_platform_chat.settings</field>
+        <field name="arch" type="xml">
+            <form string="AI Platform Chat Settings">
+                <header>
+                    <button name="create_keys" type="object"
+                            string="Create keys" class="btn-primary"
+                            invisible="public_key"/>
+                    <button name="create_keys" type="object"
+                            string="Create new keys" class="btn-secondary"
+                            invisible="not public_key"
+                            confirm="Nobody can chat until the new public key is saved in the AI platform's portal. Continue?"/>
+                    <button name="test_pass" type="object"
+                            string="Make a test pass" class="btn-secondary"
+                            invisible="not public_key or not app"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>AI Platform Chat</h1>
+                        <p class="text-muted">
+                            Puts the AI Platform assistant in the Odoo backend and proves to the
+                            platform who is asking. Stores nothing about the chat itself.
+                        </p>
+                    </div>
+                    <group>
+                        <group string="Switch">
+                            <field name="enabled"/>
+                            <field name="allowed_group_ids" widget="many2many_tags"
+                                   placeholder="Everyone in the backend"/>
+                        </group>
+                        <group string="From the platform's portal">
+                            <field name="platform_url" placeholder="https://ai.example.com"/>
+                            <field name="site_key" placeholder="pk_..."/>
+                            <field name="app" placeholder="customer/app"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="This site">
+                            <field name="issuer" placeholder="https://odoo.example.com"/>
+                        </group>
+                        <group string="Keys">
+                            <field name="public_key" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_platform_chat_settings" model="ir.actions.server">
+        <field name="name">AI Platform Chat</field>
+        <field name="model_id" ref="base.model_ir_actions_server"/>
+        <field name="state">code</field>
+        <field name="code">action = env['ai_platform_chat.settings'].get().get_formview_action()</field>
+    </record>
+
+    <menuitem id="menu_ai_platform_chat_settings"
+              name="AI Platform Chat"
+              parent="base.menu_administration"
+              action="action_ai_platform_chat_settings"
+              groups="base.group_system"
+              sequence="60"/>
+
+</odoo>
